@@ -15,6 +15,7 @@ KnowFlow/
 ├── src/knowflow/       # Application package
 │   ├── __init__.py
 │   ├── config.py       # Runtime configuration
+│   ├── logging_config.py # Centralized logging configuration
 │   └── main.py         # Application entry point
 ├── tests/              # Test suite
 ├── .env.example        # Environment variable template
@@ -38,6 +39,23 @@ To load local environment variables from `.env` without adding a dependency:
 
 ```bash
 uv run --env-file .env knowflow
+```
+
+## Logging
+
+Logging is configured once in the entry point via
+`knowflow.logging_config.configure_logging()`. Logs are written to stderr and
+to a rotating file at `logs/knowflow.log`. Control the level with
+`KNOWFLOW_LOG_LEVEL` (defaults to `DEBUG` when `KNOWFLOW_DEBUG` is enabled,
+otherwise `INFO`) and the directory with `KNOWFLOW_LOG_DIR`.
+
+Other modules should only obtain a logger and never configure handlers:
+
+```python
+from knowflow.logging_config import get_logger
+
+logger = get_logger(__name__)
+logger.info("Something happened")
 ```
 
 ## Test
